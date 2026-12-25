@@ -21,6 +21,7 @@ Listing something here is not an endorsement of the strategy or the site. Nothin
 - [Momentum, trend and asset allocation](#momentum-trend-and-asset-allocation)
 - [Costs, fills and stops](#costs-fills-and-stops)
 - [Useful free sites and tools](#useful-free-sites-and-tools)
+- [Stock-bond correlation and market regimes](#stock-bond-correlation-and-market-regimes)
 
 ## Testing honestly and overfitting
 
@@ -235,6 +236,58 @@ Kathryn M. Kaminski and Andrew W. Lo, "When Do Stop-Loss Rules Stop Losses?", Jo
 - **What it is.** Free historical returns for the US market and for portfolios sorted by size, value and other characteristics, maintained by Kenneth French and Eugene Fama.
 - **Good for.** Long histories of market and factor returns, including years before many ETFs existed.
 - **Careful about.** The site asks users not to redistribute the data. In 2025 it switched to a new CRSP file format, and it notes that monthly returns are now compounded from daily returns, which can change figures slightly compared with older files.
+
+## Stock-bond correlation and market regimes
+
+These papers ask when bonds actually protect a stock portfolio, and how a strategy might tell what kind of market it is in. I read the full text of each one. I have not tested any of these ideas myself yet; one is queued for a preregistered test later in 2027.
+
+### 26. A Changing Stock-Bond Correlation: Drivers and Implications (Brixton, Brooks, Hecht, Ilmanen, Maloney and McQuinn, 2023)
+
+Alfie Brixton, Jordan Brooks, Pete Hecht, Antti Ilmanen, Thomas Maloney and Nicholas McQuinn, "A Changing Stock-Bond Correlation: Drivers and Implications", Journal of Portfolio Management, March 2023. [Article page at AQR](https://www.aqr.com/Insights/Research/Journal-Article/A-Changing-Stock-Bond-Correlation).
+
+- **What it says.** Bonds were a strong diversifier for stocks when growth news dominated the market, and a weak one when inflation news dominated. The correlation between stocks and bonds was mostly positive in the 20th century, so the negative correlation investors got used to after 2000 was the exception. The authors present a simple model based on growth and inflation uncertainty, test it in six developed markets, and suggest monitoring the correlation and adding other diversifiers.
+- **Good for.** Understanding why bonds failed as a hedge in 2022 but worked in 2008 and 2020.
+- **Careful about.** It explains the correlation; it does not test a trading rule. The authors work at an investment firm.
+
+### 27. Empirical Evidence on the Stock-Bond Correlation (Molenaar, Sénéchal, Swinkels and Wang, 2024)
+
+Roderick Molenaar, Edouard Sénéchal, Laurens Swinkels and Zhenping Wang, "Empirical Evidence on the Stock-Bond Correlation", Financial Analysts Journal, 2024. [Journal page](https://doi.org/10.1080/0015198X.2024.2317333). [SSRN working paper](https://ssrn.com/abstract=4514947).
+
+- **What it says.** With US data back to 1875, the authors find that periods of positive stock-bond correlation have been more common than negative ones. Since 1951, high inflation and high real interest rates have gone with a higher correlation, and those two variables explain much of its movement. Positive-correlation periods meant higher risk for portfolios of stocks and bonds.
+- **Good for.** A long-history check on the same idea as entry 26, from a different group of authors.
+- **Careful about.** Like entry 26, it explains the correlation rather than timing it.
+
+### 28. Is the Stock-Bond Relation Positive Again? (McMillan, 2024)
+
+David G. McMillan, "Is the stock-bond relation positive again?", working paper, April 2024. [SSRN](https://ssrn.com/abstract=4792040).
+
+- **What it says.** After about 20 years of negative stock-bond correlation, the author argues it has turned positive again because inflation has once more become the main macroeconomic risk, as it was from the 1970s.
+- **Good for.** A short, readable argument for why the bond hedge may not be as reliable as it was from 2000 to 2020.
+- **Careful about.** A 12-page working paper making an argument about the present, not a long test.
+
+### 29. The Information Content of the Stock and Bond Return Correlation (McMillan, 2018)
+
+David G. McMillan, "The information content of the stock and bond return correlation", Quantitative Finance and Economics, 2018. [Journal article](https://doi.org/10.3934/QFE.2018.3.757).
+
+- **What it says.** Using US data from 1900, the author finds that the stock-bond correlation helps predict later stock and bond returns, bear markets and recessions. A falling or negative correlation, read as investors moving into the safety of bonds, signalled more risk ahead. A timing rule based on it beat buy-and-hold portfolios.
+- **Good for.** An example of the correlation used as a warning signal rather than as a risk measure.
+- **Careful about.** It uses five-year rolling windows, which react slowly. Its reading that "negative means danger" comes mostly from an era when a positive correlation was normal, so it may not carry over to 2000-2020, when negative was normal.
+
+### 30. Downside Risk Reduction Using Regime-Switching Signals: A Statistical Jump Model Approach (Shu, Yu and Mulvey, 2024)
+
+Yizhan Shu, Chenyu Yu and John M. Mulvey, "Downside Risk Reduction Using Regime-Switching Signals: A Statistical Jump Model Approach", Journal of Asset Management, 2024. [arXiv version](https://arxiv.org/abs/2402.05272).
+
+- **What it says.** A "statistical jump model" sorts market history into bull and bear regimes and adds a penalty every time the regime changes, which keeps the regimes from flipping back and forth. A strategy that stepped out of the market in bear regimes reduced volatility and drawdowns and improved the Sharpe ratio on US, German and Japanese stock indices from 1990 to 2023, after costs and trading delays, compared with buy-and-hold and a standard hidden Markov model.
+- **Good for.** The idea that a regime rule should pay a price for every switch, which cuts whipsaw.
+- **Careful about.** The switching penalty is chosen by cross-validation on the strategy's own performance, which is a form of tuning. It is an academic test, not an independent replication.
+
+### 31. Anchored Identification of Market Regimes for Dynamic Asset Allocation (Allain and Kogelbauer, 2026)
+
+Antoine Allain and Florian Kogelbauer, "Anchored Identification of Market Regimes for Dynamic Asset Allocation", working paper, November 30, 2026. [arXiv](https://arxiv.org/abs/2611.41189).
+
+- **What it says.** The authors guide regime models with economic templates and 14 hand-picked historical example months of crisis, inflation, expansion and fragile markets, using 12 monthly indicators. From January 1990 to April 2026, their best three-asset strategy had a Sharpe ratio of 1.19, grew 9.16% a year and had a worst drawdown of 17.08%. Buy-and-hold US stocks earned more, 11.07% a year, with a worst drawdown of 50.95%.
+- **Good for.** A recent example of the usual trade-off: regime strategies cut drawdowns a lot but earn less than simply holding stocks.
+- **Careful about.** The authors note that the example months were chosen with hindsight, and that the model first labelled the 2022 inflation episode as a crisis. A very new working paper.
 
 ## License
 
