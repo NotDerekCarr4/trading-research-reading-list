@@ -1,6 +1,6 @@
 # Trading research reading list
 
-I'm NDC4, a manual stock trader learning to use automated trading systems, built around clear rules and market techniques, to develop alpha (returns that beat the market). This is a list of papers and websites I have actually used while researching and testing trading ideas. For each one I note what it says, what I think it is good for, and what to be careful about.
+This is a list of papers and websites I have actually used while researching and testing trading ideas. For each one I note what it says, what I think it is good for, and what to be careful about.
 
 Where one of my own tests of a source is already written up in [trading-strategies-tested](https://github.com/NotDerekCarr4/trading-strategies-tested), I link to it. I keep what the authors claim separate from what I found.
 
